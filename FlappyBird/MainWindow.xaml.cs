@@ -18,17 +18,27 @@ namespace FlappyBird
         Random r = new Random();
         int kimentSzamlalo = 0;
         Image firstTrunk;
-        public MainWindow()
+
+        int highScoremain;
+
+        int actualScore = 0;
+        public MainWindow(int? highscore)
         {
             InitializeComponent();
             GameCanvas.Focus();
             timer = new DispatcherTimer();
             timer.Interval = TimeSpan.FromMilliseconds(20);
+            highScoremain = highscore.Value == null ? 0 : highscore.Value;
             Start();
             timer.Tick += Haladas;
-
-
-
+            //if (highscore.Value == null)
+            //{
+            //    highScoremain = 0;
+            //}
+            //else
+            //{
+            //    highScoremain= highscore.Value;
+            //}
         }
 
         private void Haladas(object? sender, EventArgs e)
@@ -43,7 +53,6 @@ namespace FlappyBird
                 gravity++;
                 BirdRotation(gravity);
             }
-            ScoreUp();
 
         }
 
@@ -65,7 +74,7 @@ namespace FlappyBird
                     Rect trunkHitbox = new Rect(Canvas.GetLeft(item) + 50, Canvas.GetTop(item), item.ActualWidth - 70, item.ActualHeight);
                     if (trunkHitbox.IntersectsWith(birbHitbox))
                     {
-                        MessageBox.Show("Game over");
+                        Restart();
 
                         timer.Stop();
                     }
@@ -88,7 +97,7 @@ namespace FlappyBird
             if (bribPos < 0 || bribPos > 400)
             {
                 timer.Stop();
-                MessageBox.Show("Game Over");
+                Restart();
 
             }
         }
@@ -118,25 +127,28 @@ namespace FlappyBird
                             Canvas.SetTop(item, botPosTop + felLeMozgas);
                             Canvas.SetTop(firstTrunk, topPosTop + felLeMozgas);
                             kimentSzamlalo = 0;
+                            ScoreUp();
                         }
                         else
                         {
                             firstTrunk = item;
                             kimentSzamlalo++;
                         }
+
                     }
                     else
                     {
                         Canvas.SetLeft(item, posLeft - 5);
                     }
-
-
                 }
             }
         }
 
         private void ScoreUp()
         {
+            actualScore++;
+            score.Text = "Score: " + actualScore;
+            score.Refresh();
 
         }
 
@@ -144,6 +156,7 @@ namespace FlappyBird
 
         private void Start()
         {
+
             foreach (var item in GameCanvas.Children.OfType<Image>())
             {
                 Image trunk = item as Image;
@@ -196,9 +209,33 @@ namespace FlappyBird
 
                 }
             }
+            tb_highScore.Text = "HighScore: " + highScoremain;
+            tb_highScore.Refresh();
+            Canvas.SetTop(birb, 214);
             timer.Start();
         }
 
+        private void Restart()
+        {
+            MessageBox.Show("Game over!");
+            if (actualScore > highScoremain)
+            {
+                highScoremain = actualScore;
+            }
+            Window menu = new Menu(highScoremain);
+            menu.Show();
+            this.Close();
+        }
+    }
 
+    public static class ExtensionMethods
+    {
+        private static readonly Action EmptyDelegate = delegate { };
+
+        public static void Refresh(this System.Windows.UIElement uiElement)
+        {
+            // Lefuttatja az összes függőben lévő renderelési prioritású UI műveletet
+            uiElement.Dispatcher.Invoke(DispatcherPriority.Render, EmptyDelegate);
+        }
     }
 }

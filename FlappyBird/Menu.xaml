@@ -8,6 +8,7 @@
         Title="Menu" Height="450" Width="800">
     <Grid>
         <Button Content="Button" HorizontalAlignment="Left" Margin="270,289,0,0" VerticalAlignment="Top" Height="92" Width="208" Click="JatekAblak"/>
+        <TextBlock x:Name="menu_tb_highscore" FontSize="25" HorizontalAlignment="Left" Margin="109,73,0,0" TextWrapping="Wrap" Text="Highscore:" VerticalAlignment="Top" Height="70" Width="235"/>
 
     </Grid>
 </Window>
