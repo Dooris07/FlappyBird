@@ -1,7 +1,9 @@
-﻿using System.Windows;
+﻿using System.Diagnostics;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
 namespace FlappyBird
@@ -14,12 +16,14 @@ namespace FlappyBird
         private DispatcherTimer timer;
         double gravity;
         int jumpHeight = 10;
-        string[] except = ["birb", "normal", "foggy", "tag"];
+        string[] trunks = ["trunk1", "trunk2","trunk3", "trunk4", "trunk5"];
         Random r = new Random();
         int kimentSzamlalo = 0;
         Image firstTrunk;
 
         int highScoremain;
+
+        int trunkVisible = 800;
 
         int actualScore = 0;
         public MainWindow(int? highscore)
@@ -53,7 +57,7 @@ namespace FlappyBird
                 gravity++;
                 BirdRotation(gravity);
             }
-
+            HatterValaszto();
         }
 
         private void BirdRotation(double gravity)
@@ -69,9 +73,9 @@ namespace FlappyBird
 
             foreach (Image item in GameCanvas.Children.OfType<Image>())
             {
-                if (!except.Contains(item.Tag))
+                if (trunks.Contains(item.Tag))
                 {
-                    Rect trunkHitbox = new Rect(Canvas.GetLeft(item) + 50, Canvas.GetTop(item), item.ActualWidth - 70, item.ActualHeight);
+                    Rect trunkHitbox = new Rect(Canvas.GetLeft(item) + 50, Canvas.GetTop(item), item.ActualWidth -70, item.ActualHeight);
                     if (trunkHitbox.IntersectsWith(birbHitbox))
                     {
                         Restart();
@@ -107,10 +111,9 @@ namespace FlappyBird
             kimentSzamlalo = 0;
             foreach (Image item in GameCanvas.Children.OfType<Image>())
             {
-                if (!except.Contains(item.Tag))
+                if (trunks.Contains(item.Tag))
                 {
                     double posLeft = Canvas.GetLeft(item);
-
                     if (posLeft < -155)
                     {
                         Canvas.SetLeft(item, 1600);
@@ -140,10 +143,34 @@ namespace FlappyBird
                     {
                         Canvas.SetLeft(item, posLeft - 5);
                     }
+
+                    if (posLeft <= trunkVisible)
+                    {
+                        item.Visibility = Visibility.Visible;
+                    }
+                    else
+                    {
+                        item.Visibility = Visibility.Hidden;
+                    }
                 }
             }
         }
 
+        private void HatterValaszto()
+        {
+            if (actualScore == 1)
+            {
+                KodosHatter();
+            }
+        }
+
+        private void KodosHatter()
+        {
+            bg.Source = new BitmapImage(new Uri("/Images/fogforest.png", UriKind.Relative));
+            bg.Height = 550;
+            trunkVisible = 500;
+            
+        }
         private void ScoreUp()
         {
             actualScore++;
@@ -182,7 +209,7 @@ namespace FlappyBird
             }
             foreach (Image item in GameCanvas.Children.OfType<Image>())
             {
-                if (!except.Contains(item.Tag))
+                if (trunks.Contains(item.Tag))
                 {
                     double posLeft = Canvas.GetLeft(item);
 

@@ -12,9 +12,8 @@
 
 
     <Canvas Name="GameCanvas" Focusable="True" KeyDown="jump">
-        <Image x:Name="bgNormal" Tag="normal" Source="/Images/forest.png" Panel.ZIndex="-1" HorizontalAlignment="Left" VerticalAlignment="Top" Stretch="UniformToFill" Width="820" Canvas.Left="-10" Canvas.Top="-58"/>
-        <Image x:Name="bgFoggy" Tag="foggy" Source="/Images/fogforest.png" Panel.ZIndex="-1" HorizontalAlignment="Center" VerticalAlignment="Top" Stretch="UniformToFill" Visibility="Hidden"/>
-
+        <Image x:Name="bg" Tag="background" Source="/Images/forest.png" Panel.ZIndex="-1" HorizontalAlignment="Left" VerticalAlignment="Top" Stretch="UniformToFill" Width="820" Canvas.Left="-10" Canvas.Top="-58"/>
+        
         <Image x:Name="trunkTop" Tag="trunk1" Source="/Images/trunktrans.png" Canvas.Left="208" Canvas.Top="-276" Height="445" Width="155" HorizontalAlignment="Left" VerticalAlignment="Top" />
         <Image x:Name="trunkBottom" Tag="trunk1"  Source="/Images/trunktrans.png" Canvas.Left="207" Canvas.Top="320" Height="445" Width="155" HorizontalAlignment="Center" VerticalAlignment="Top" />
         <Image x:Name="trunkTop2" Tag="trunk2" Source="/Images/trunktrans.png" Canvas.Left="444" Canvas.Top="-276" Height="445" Width="155" HorizontalAlignment="Left" VerticalAlignment="Center" />
