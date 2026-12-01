@@ -27,5 +27,8 @@
         <Image x:Name="trunkBottom4" Tag="trunk4"  Source="/Images/trunktrans.png" Canvas.Left="847" Canvas.Top="320" Height="445" Width="155" HorizontalAlignment="Left" VerticalAlignment="Center" />
         <Image x:Name="trunkTop4_Copy" Tag="trunk5" Source="/Images/trunktrans.png" Canvas.Left="1084" Canvas.Top="-276" Height="445" Width="155" HorizontalAlignment="Left" VerticalAlignment="Center" />
         <Image x:Name="trunkBottom4_Copy" Tag="trunk5"  Source="/Images/trunktrans.png" Canvas.Left="1084" Canvas.Top="320" Height="445" Width="155" HorizontalAlignment="Left" VerticalAlignment="Center" />
+
+        <TextBlock x:Name="score" Canvas.Left="10" Tag="tag" FontSize="50" TextWrapping="Wrap" Foreground="White" FontFamily="Chiller" Text="Score:" Canvas.Top="10" Height="56" Width="114" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+        <TextBlock x:Name="highScore" Canvas.Left="10" Tag="tag" FontSize="50" TextWrapping="Wrap" Foreground="White" FontFamily="Chiller" Text="High score:" Canvas.Top="58" Height="55" Width="168" HorizontalAlignment="Left" VerticalAlignment="Center" RenderTransformOrigin="0.485,0.401"/>
     </Canvas>
 </Window>

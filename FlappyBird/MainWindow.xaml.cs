@@ -14,7 +14,7 @@ namespace FlappyBird
         private DispatcherTimer timer;
         double gravity;
         int jumpHeight = 10;
-        string[] except = ["birb", "normal", "foggy"];
+        string[] except = ["birb", "normal", "foggy", "tag"];
         Random r = new Random();
         int kimentSzamlalo = 0;
         Image firstTrunk;
@@ -43,7 +43,8 @@ namespace FlappyBird
                 gravity++;
                 BirdRotation(gravity);
             }
-            
+            ScoreUp();
+
         }
 
         private void BirdRotation(double gravity)
@@ -128,15 +129,22 @@ namespace FlappyBird
                     {
                         Canvas.SetLeft(item, posLeft - 5);
                     }
+
+
                 }
             }
+        }
+
+        private void ScoreUp()
+        {
+
         }
 
 
 
         private void Start()
         {
-            foreach (var item in GameCanvas.Children)
+            foreach (var item in GameCanvas.Children.OfType<Image>())
             {
                 Image trunk = item as Image;
                 switch ((trunk).Tag)
