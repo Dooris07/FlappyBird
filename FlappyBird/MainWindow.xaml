@@ -31,5 +31,6 @@
 
         <TextBlock x:Name="score" Canvas.Left="10" Tag="tag" FontSize="50" TextWrapping="Wrap" Foreground="White" FontFamily="Chiller" Text="Score: 0" Canvas.Top="10" Height="56" Width="274" HorizontalAlignment="Left" VerticalAlignment="Center"/>
         <TextBlock x:Name="tb_highScore" Canvas.Left="10" Tag="tag" FontSize="50" TextWrapping="Wrap" Foreground="White" FontFamily="Chiller" Text="High score: 0" Canvas.Top="58" Height="55" Width="274" HorizontalAlignment="Left" VerticalAlignment="Center" RenderTransformOrigin="0.485,0.401"/>
+        <Label x:Name="konzol_geci" Content="Label" Canvas.Left="70" Canvas.Top="320" FontSize="24"/>
     </Canvas>
 </Window>

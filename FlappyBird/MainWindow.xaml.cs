@@ -100,6 +100,9 @@ namespace FlappyBird
             foreach (Image item in oakTrunks)
             {
 
+                //if (item.ActualWidth <= 70 || item.ActualHeight <= 0)
+                //    continue;
+
                 Rect trunkHitbox = new Rect(Canvas.GetLeft(item) + 50, Canvas.GetTop(item), item.ActualWidth - 70, item.ActualHeight);
                 if (trunkHitbox.IntersectsWith(birbHitbox))
                 {
@@ -215,7 +218,7 @@ namespace FlappyBird
             {
                 item.Source = new BitmapImage(new Uri("/Images/birchtrans.png", UriKind.Relative));
             }
-            timer.Start();
+             timer.Start();
         }
 
 
