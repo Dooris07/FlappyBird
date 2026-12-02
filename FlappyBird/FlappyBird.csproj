@@ -12,15 +12,19 @@
     <None Remove="forest.png" />
     <None Remove="Images\flappyBird.png" />
     <None Remove="Images\fogforest.png" />
+    <None Remove="Images\rainyforest.jpg" />
     <None Remove="Images\trunktrans.png" />
   </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Images\flappyBird.png" />
-    <Resource Include="Images\fogforest.png" />
+    <Resource Include="Images\fogforest.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Images\forest.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Images\rainyforest.jpg" />
     <Resource Include="Images\trunktrans.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>

@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
 using System.Windows.Threading;
 
 namespace FlappyBird
@@ -14,18 +15,25 @@ namespace FlappyBird
     public partial class MainWindow : Window
     {
         private DispatcherTimer timer;
+
         double gravity;
         int jumpHeight = 10;
-        string[] trunks = ["trunk1", "trunk2","trunk3", "trunk4", "trunk5"];
+
+
         Random r = new Random();
+
+
+        int actualScore = 0;
+        int highScoremain;
+
+        string[] trunks = ["trunk1", "trunk2", "trunk3", "trunk4", "trunk5"];
+        int trunkVisible = 800;
         int kimentSzamlalo = 0;
         Image firstTrunk;
 
-        int highScoremain;
+        private List<Rectangle> raindrops = new List<Rectangle>();
+        bool isRaining = false;
 
-        int trunkVisible = 800;
-
-        int actualScore = 0;
         public MainWindow(int? highscore)
         {
             InitializeComponent();
@@ -58,11 +66,15 @@ namespace FlappyBird
                 BirdRotation(gravity);
             }
             HatterValaszto();
+            if (isRaining == true)
+            {
+                RainFall();
+            }
         }
 
         private void BirdRotation(double gravity)
         {
-            
+
             RotateTransform rotation = new RotateTransform(gravity);
             birb.RenderTransform = rotation;
         }
@@ -75,7 +87,7 @@ namespace FlappyBird
             {
                 if (trunks.Contains(item.Tag))
                 {
-                    Rect trunkHitbox = new Rect(Canvas.GetLeft(item) + 50, Canvas.GetTop(item), item.ActualWidth -70, item.ActualHeight);
+                    Rect trunkHitbox = new Rect(Canvas.GetLeft(item) + 50, Canvas.GetTop(item), item.ActualWidth - 70, item.ActualHeight);
                     if (trunkHitbox.IntersectsWith(birbHitbox))
                     {
                         Restart();
@@ -160,17 +172,74 @@ namespace FlappyBird
         {
             if (actualScore == 1)
             {
-                KodosHatter();
+                FogBg();
+            }
+            else if (actualScore >= 2)
+            {
+                Rain();
+                trunkVisible = 800;
+            }
+            else
+            {
+                jumpHeight = 10;
+                trunkVisible = 800;
             }
         }
 
-        private void KodosHatter()
+        private void FogBg()
         {
             bg.Source = new BitmapImage(new Uri("/Images/fogforest.png", UriKind.Relative));
             bg.Height = 550;
-            trunkVisible = 500;
-            
+            trunkVisible = 400;
+            //foreach (Image item in GameCanvas.Children.OfType<Image>())
+            //{
+            //    if (trunks.Contains(item.Tag) && Canvas.GetLeft(item) > 800)
+            //    {
+            //        item.Source = new BitmapImage(new Uri("/Images/birchtrans.png", UriKind.Relative));
+            //    }
+            //}
         }
+
+
+        private void Rain()
+        {
+            bg.Source = new BitmapImage(new Uri("/Images/rainyforest.jpg", UriKind.Relative));
+            bg.Height = 550;
+            jumpHeight = 7;
+
+            for (int i = 0; i < 50; i++)
+            {
+                Rectangle drop = new Rectangle();
+                drop.Width = 2;
+                drop.Height = 10;
+                drop.Fill = Brushes.Black;
+                Canvas.SetLeft(drop, r.Next(0, 800));
+                Canvas.SetTop(drop, r.Next(40, 80));
+                raindrops.Add(drop);
+                Panel.SetZIndex(drop, 10);
+                
+            }
+            RainFall();
+            isRaining = true;
+        }
+
+        private void RainFall()
+        {
+
+            foreach (var drop in raindrops)
+            {
+                double po = Canvas.GetTop(drop);
+                Canvas.SetTop(drop, po - 10);
+            }
+            //double pos = Canvas.GetLeft();
+            //int mozgatas;
+            //do
+            //{
+            //    mozgatas = r.Next(-50, 50);
+            //}
+            //while (pos + mozgatas < 0 || pos + mozgatas > 800);
+        }
+
         private void ScoreUp()
         {
             actualScore++;
