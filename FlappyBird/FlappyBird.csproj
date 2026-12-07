@@ -10,16 +10,40 @@
 
   <ItemGroup>
     <None Remove="forest.png" />
-    <None Remove="Images\flappyBird.png" />
+    <None Remove="Images\birchtrans.png" />
+    <None Remove="Images\canaritrans.png" />
+    <None Remove="Images\cardinaltrans.png" />
+    <None Remove="Images\cockatootrans.png" />
+    <None Remove="Images\colibritrans.png" />
+    <None Remove="Images\fog.png" />
     <None Remove="Images\fogforest.png" />
     <None Remove="Images\rainDrop.png" />
     <None Remove="Images\rainDroptrans.png" />
     <None Remove="Images\rainyforest.jpg" />
+    <None Remove="Images\toucantrans.png" />
+    <None Remove="Images\Trunks\savannahtrans.png" />
     <None Remove="Images\trunktrans.png" />
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Images\flappyBird.png" />
+    <Resource Include="Images\fog.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Trunks\birchtrans.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Birds\canaritrans.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Birds\cardinaltrans.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Birds\cockatootrans.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Birds\colibritrans.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Images\fogforest.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
@@ -28,7 +52,13 @@
     </Resource>
     <Resource Include="Images\rainDroptrans.png" />
     <Resource Include="Images\rainyforest.jpg" />
-    <Resource Include="Images\trunktrans.png">
+    <Resource Include="Images\Birds\toucantrans.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Trunks\savannahtrans.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Trunks\trunktrans.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>

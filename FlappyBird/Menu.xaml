@@ -5,10 +5,19 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FlappyBird"
         mc:Ignorable="d"
-        Title="Menu" Height="450" Width="800">
-    <Grid>
-        <Button Content="Button" HorizontalAlignment="Left" Margin="270,289,0,0" VerticalAlignment="Top" Height="92" Width="208" Click="JatekAblak"/>
-        <TextBlock x:Name="menu_tb_highscore" FontSize="25" HorizontalAlignment="Left" Margin="109,73,0,0" TextWrapping="Wrap" Text="Highscore:" VerticalAlignment="Top" Height="70" Width="235"/>
+        Title="Menu" Height="490" Width="800">
+    <Grid x:Name="MenuGrid">
+        <Button Content="Button" HorizontalAlignment="Left" Margin="230,380,0,0" VerticalAlignment="Top" Height="63" Width="313" Click="JatekAblak"/>
+        <TextBlock x:Name="menu_tb_highscore" FontSize="25" HorizontalAlignment="Left" Margin="527,99,0,0" TextWrapping="Wrap" Text="Highscore:" VerticalAlignment="Top" Height="39" Width="235" FontFamily="Comic Sans MS"/>
+        <TextBlock HorizontalAlignment="Left" Margin="252,21,0,0" TextWrapping="Wrap" Text="Flappybird" VerticalAlignment="Top" Height="71" Width="244" FontSize="48" FontFamily="Comic Sans MS" RenderTransformOrigin="0.5,0.5"/>
+        <TextBlock HorizontalAlignment="Left" Margin="22,123,0,0" TextWrapping="Wrap" Text="Choose your birb!" VerticalAlignment="Top" Height="36" Width="205" FontSize="22" FontWeight="Bold" FontFamily="Comic Sans MS"/>
 
+        <ListBox x:Name="lb" Margin="22,159,573,121" FontFamily="Comic Sans MS" SelectionChanged="Display">
+            <ListBoxItem x:Name="canari" FontSize="22">Canari</ListBoxItem>
+            <ListBoxItem x:Name="cardinal" FontSize="22">Red Cardinal</ListBoxItem>
+            <ListBoxItem x:Name="cockatoo" FontSize="22">Cockatoo</ListBoxItem>
+            <ListBoxItem x:Name="colibri" FontSize="22">Colibri</ListBoxItem>
+            <ListBoxItem x:Name="toucan" FontSize="22">Toucan</ListBoxItem>
+        </ListBox>
     </Grid>
 </Window>

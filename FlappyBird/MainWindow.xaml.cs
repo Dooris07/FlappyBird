@@ -34,14 +34,18 @@ namespace FlappyBird
         private List<Image> raindrops = new List<Image>();
         bool isRaining = false;
 
+        Image birb;
 
-        public MainWindow(int? highscore)
+
+        public MainWindow(int? highscore, Image birbMenu)
         {
             InitializeComponent();
             GameCanvas.Focus();
             timer = new DispatcherTimer();
             timer.Interval = TimeSpan.FromMilliseconds(20);
             highScoremain = highscore.Value == null ? 0 : highscore.Value;
+            birb = birbMenu;
+
             TrunkTransfer();
             Start();
             timer.Tick += Haladas;
@@ -57,7 +61,6 @@ namespace FlappyBird
 
         private void Haladas(object? sender, EventArgs e)
         {
-
             double bribPos = Canvas.GetTop(birb);
             Canvas.SetTop(birb, bribPos + gravity);
             EdgeHitting();
@@ -100,8 +103,6 @@ namespace FlappyBird
             foreach (Image item in oakTrunks)
             {
 
-                //if (item.ActualWidth <= 70 || item.ActualHeight <= 0)
-                //    continue;
 
                 Rect trunkHitbox = new Rect(Canvas.GetLeft(item) + 50, Canvas.GetTop(item), item.ActualWidth - 70, item.ActualHeight);
                 if (trunkHitbox.IntersectsWith(birbHitbox))
@@ -181,7 +182,6 @@ namespace FlappyBird
 
         private void HatterValaszto()
         {
-
             if (actualScore % 2 == 0)
             {
                 gamba = r.Next(1, 4);
@@ -192,18 +192,34 @@ namespace FlappyBird
                 FogBg();
                 StopRain();
                 jumpHeight = 10;
+                LoadTree("/Images/Trunks/birchtrans.png");
             }
             else if (gamba == 2)
             {
+
                 Rain();
                 trunkVisible = 800;
+                fog.Visibility = Visibility.Hidden;
+                LoadTree("/Images/Trunks/savannahtrans.png");
             }
             else
             {
                 bg.Source = new BitmapImage(new Uri("/Images/forest.png", UriKind.Relative));
+
                 StopRain();
                 jumpHeight = 10;
                 trunkVisible = 800;
+                fog.Visibility = Visibility.Hidden;
+                LoadTree("/Images/Trunks/trunktrans.png");
+            }
+        }
+
+        private void LoadTree(string url)
+        {
+            
+            foreach (Image item in oakTrunks)
+            {
+                item.Source = new BitmapImage(new Uri(url, UriKind.Relative));
             }
         }
 
@@ -212,13 +228,7 @@ namespace FlappyBird
             bg.Source = new BitmapImage(new Uri("/Images/fogforest.png", UriKind.Relative));
             bg.Height = 550;
             trunkVisible = 400;
-
-            timer.Stop();
-            foreach (Image item in oakTrunks)
-            {
-                item.Source = new BitmapImage(new Uri("/Images/birchtrans.png", UriKind.Relative));
-            }
-             timer.Start();
+            fog.Visibility = Visibility.Visible;
         }
 
 
@@ -274,8 +284,9 @@ namespace FlappyBird
             isRaining = false;
             foreach (var item in raindrops)
             {
-                item.Visibility = Visibility.Hidden;
+                GameCanvas.Children.Remove(item);
             }
+            raindrops.Clear();
         }
 
         private void ScoreUp()
@@ -291,6 +302,17 @@ namespace FlappyBird
 
         private void Start()
         {
+
+            Canvas.SetLeft(birb, 69);
+            Canvas.SetTop(birb, 214);
+            Panel.SetZIndex(birb, 2);
+            birb.Width = 80;
+            birb.Height = 40;
+            if (birb.Parent is Panel parentPanel)
+            {
+                parentPanel.Children.Remove(birb);
+            }
+            GameCanvas.Children.Add(birb);
 
             foreach (var item in oakTrunks)
             {
@@ -327,9 +349,9 @@ namespace FlappyBird
                     int felLeMozgas;
                     do
                     {
-                        felLeMozgas = r.Next(-80, 80);
+                        felLeMozgas = r.Next(-120, 120);
                     }
-                    while (topPosTop + felLeMozgas < 20 - item.Height || botPosTop + felLeMozgas > 420);
+                    while ((felLeMozgas > 20 || felLeMozgas < -20) && (topPosTop + felLeMozgas < 20 - item.Height || botPosTop + felLeMozgas > 420));
                     Canvas.SetTop(item, botPosTop + felLeMozgas);
                     Canvas.SetTop(firstTrunk, topPosTop + felLeMozgas);
                     kimentSzamlalo = 0;
