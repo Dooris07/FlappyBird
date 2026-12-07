@@ -12,8 +12,6 @@
 
 
     <Canvas Name="GameCanvas" Focusable="True" KeyDown="jump">
-
-
         <Image x:Name="bg" Tag="background" Source="/Images/forest.png" Panel.ZIndex="-1" HorizontalAlignment="Left" VerticalAlignment="Top" Stretch="UniformToFill" Width="820" Canvas.Left="-10" Canvas.Top="-58"/>
 
         <Image x:Name="trunkTop" Tag="trunk1" Source="/Images/Trunks/trunktrans.png" Canvas.Left="208" Canvas.Top="-276" Height="445" Width="155" HorizontalAlignment="Left" VerticalAlignment="Top" />

@@ -216,7 +216,7 @@ namespace FlappyBird
 
         private void LoadTree(string url)
         {
-            
+
             foreach (Image item in oakTrunks)
             {
                 item.Source = new BitmapImage(new Uri(url, UriKind.Relative));
