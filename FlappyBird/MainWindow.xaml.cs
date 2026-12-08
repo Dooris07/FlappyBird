@@ -77,6 +77,7 @@ namespace FlappyBird
             else
             {
                 gravity = 0;
+                BirdRotation(gravity);
             }
 
             if (isRaining == true)
@@ -126,16 +127,18 @@ namespace FlappyBird
             {
                 gravity = -jumpHeight;
             }
-            else if (e.Key == Key.Up)
-            {
-                gravity = -7;
-            }
-            else if (e.Key == Key.Down)
-            {
-                gravity = 7;
-            }
 
-
+            if (birb.Source.ToString() == "pack://application:,,,/Images/Birds/colibritrans.png")
+            {
+                if (e.Key == Key.Up)
+                {
+                    gravity = -7;
+                }
+                else if (e.Key == Key.Down)
+                {
+                    gravity = 7;
+                }
+            }
         }
 
 
