@@ -7,12 +7,12 @@
         mc:Ignorable="d"
         Title="Menu" Height="490" Width="800">
     <Grid x:Name="MenuGrid">
-        <Button Content="Play" HorizontalAlignment="Left" Background="Coral" Margin="230,380,0,0" VerticalAlignment="Top" Height="63" Width="313" Click="JatekAblak" FontFamily="Comic Sans MS" FontSize="36"/>
-        <TextBlock x:Name="menu_tb_highscore" FontSize="25" HorizontalAlignment="Left" Margin="527,99,0,0" TextWrapping="Wrap" Text="Highscore:" VerticalAlignment="Top" Height="39" Width="235" FontFamily="Comic Sans MS"/>
-        <TextBlock HorizontalAlignment="Left" Margin="252,21,0,0" TextWrapping="Wrap" Text="Flappybird" VerticalAlignment="Top" Height="71" Width="244" FontSize="48" FontFamily="Comic Sans MS" RenderTransformOrigin="0.5,0.5"/>
+        <Button Content="Play" HorizontalAlignment="Left" Background="Gray" Opacity="1" Margin="230,380,0,0" VerticalAlignment="Top" Height="63" Width="313" Click="JatekAblak" FontFamily="Comic Sans MS" FontSize="36"/>
+        <TextBlock x:Name="menu_tb_highscore" FontSize="36" HorizontalAlignment="Left" Margin="512,109,0,0" TextWrapping="Wrap" Text="Highscore:" VerticalAlignment="Top" Height="49" Width="245" FontFamily="Comic Sans MS"/>
+        <TextBlock HorizontalAlignment="Center" Margin="0,15,0,0" TextWrapping="Wrap" Text="Flappybird" VerticalAlignment="Top" Height="81" Width="324" FontSize="60" FontFamily="Comic Sans MS" RenderTransformOrigin="0.5,0.5" FontWeight="Bold"/>
         <TextBlock HorizontalAlignment="Left" Margin="22,123,0,0" TextWrapping="Wrap" Text="Choose your birb!" VerticalAlignment="Top" Height="36" Width="205" FontSize="22" FontWeight="Bold" FontFamily="Comic Sans MS"/>
-
-        <ListBox x:Name="lb" Margin="22,159,573,121" FontFamily="Comic Sans MS" SelectionChanged="Display">
+        <Image Source="/Images/angy.jpg" Panel.ZIndex="-1" />
+        <ListBox x:Name="lb" Margin="22,159,573,121" FontFamily="Comic Sans MS" SelectionChanged="Display" Background="White" Opacity="0.7">
             <ListBoxItem x:Name="canari" FontSize="22">Canari</ListBoxItem>
             <ListBoxItem x:Name="cardinal" FontSize="22">Red Cardinal</ListBoxItem>
             <ListBoxItem x:Name="cockatoo" FontSize="22">Cockatoo</ListBoxItem>

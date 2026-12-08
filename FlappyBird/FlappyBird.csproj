@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <None Remove="forest.png" />
+    <None Remove="Images\angy.jpg" />
     <None Remove="Images\birchtrans.png" />
     <None Remove="Images\canaritrans.png" />
     <None Remove="Images\cardinaltrans.png" />
@@ -26,6 +27,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Images\angy.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Images\fog.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
