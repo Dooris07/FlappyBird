@@ -25,7 +25,7 @@
         <Image x:Name="trunkTop4_Copy" Tag="trunk5" Source="/Images/Trunks/trunktrans.png" Canvas.Left="1084" Canvas.Top="-276" Height="445" Width="155" HorizontalAlignment="Left" VerticalAlignment="Center" />
         <Image x:Name="trunkBottom4_Copy" Tag="trunk5"  Source="/Images/Trunks/trunktrans.png" Canvas.Left="1084" Canvas.Top="320" Height="445" Width="155" HorizontalAlignment="Left" VerticalAlignment="Center" />
 
-        <Image x:Name="fog" Source="/Images/fog.png" Canvas.Left="400" Canvas.Top="-119" Height="669" Width="525" Stretch="Fill" Panel.ZIndex="10" Visibility="Hidden" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+        <Image x:Name="fog" Source="/Images/fog.png" Canvas.Left="400" Canvas.Top="-119" Height="669" Width="525" Stretch="Fill" Panel.ZIndex="10" Opacity="0.5" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="Hidden"/>
 
 
         <TextBlock x:Name="score" Canvas.Left="10" Tag="tag" FontSize="50" TextWrapping="Wrap" Foreground="White" FontFamily="Chiller" Text="Score: 0" Canvas.Top="10" Height="56" Width="274" HorizontalAlignment="Left" VerticalAlignment="Center"/>

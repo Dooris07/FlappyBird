@@ -15,7 +15,7 @@ namespace FlappyBird
         private DispatcherTimer timer;
 
         double gravity;
-        int jumpHeight = 10;
+        int jumpHeight = 8;
 
 
         Random r = new Random();
@@ -66,12 +66,19 @@ namespace FlappyBird
             EdgeHitting();
             TrunkMove();
             HitboxCheck();
-            if (gravity < jumpHeight)
+            if (birb.Source.ToString() != "pack://application:,,,/Images/Birds/colibritrans.png")
             {
-                gravity++;
-                BirdRotation(gravity);
+                if (gravity < jumpHeight)
+                {
+                    gravity++;
+                    BirdRotation(gravity);
+                }
             }
-            ;
+            else
+            {
+                gravity = 0;
+            }
+
             if (isRaining == true)
             {
                 RainFall();
@@ -119,7 +126,19 @@ namespace FlappyBird
             {
                 gravity = -jumpHeight;
             }
+            else if (e.Key == Key.Up)
+            {
+                gravity = -7;
+            }
+            else if (e.Key == Key.Down)
+            {
+                gravity = 7;
+            }
+
+
         }
+
+
 
         private void EdgeHitting()
         {
@@ -227,7 +246,7 @@ namespace FlappyBird
         {
             bg.Source = new BitmapImage(new Uri("/Images/fogforest.png", UriKind.Relative));
             bg.Height = 550;
-            trunkVisible = 400;
+            trunkVisible = 600;
             fog.Visibility = Visibility.Visible;
         }
 
@@ -306,8 +325,8 @@ namespace FlappyBird
             Canvas.SetLeft(birb, 69);
             Canvas.SetTop(birb, 214);
             Panel.SetZIndex(birb, 2);
-            birb.Width = 80;
-            birb.Height = 40;
+            birb.Width = 90;
+            birb.Height = 50;
             if (birb.Parent is Panel parentPanel)
             {
                 parentPanel.Children.Remove(birb);
